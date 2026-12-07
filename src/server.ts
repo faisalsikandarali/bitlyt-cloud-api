@@ -1,7 +1,7 @@
 import "dotenv/config";
 import Fastify from "fastify";
 import cors from "@fastify/cors";
-import { seedSuperAdminIfMissing } from "./db.js";
+import { getPool, seedSuperAdminIfMissing } from "./db.js";
 import { authRoutes } from "./routes/authRoutes.js";
 import { adminRoutes } from "./routes/adminRoutes.js";
 import { licenseRoutes } from "./routes/licenseRoutes.js";
@@ -29,11 +29,23 @@ app.get("/robots.txt", async (_request, reply) => {
   return "User-agent: *\nDisallow: /\n";
 });
 
-app.get("/api/cloud/health", async () => ({
-  status: "ok",
-  service: "bitlyt-print-cloud",
-  timestamp: new Date().toISOString(),
-}));
+app.get("/api/cloud/health", async () => {
+  let dbStatus = "ok";
+  let dbError = "";
+  try {
+    await getPool().query("SELECT 1");
+  } catch (err) {
+    dbStatus = "error";
+    dbError = (err as Error).message;
+  }
+  return {
+    status: "ok",
+    service: "bitlyt-print-cloud",
+    db: dbStatus,
+    dbError: dbError || undefined,
+    timestamp: new Date().toISOString(),
+  };
+});
 
 await app.register(authRoutes);
 await app.register(adminRoutes);
@@ -44,7 +56,11 @@ const port = Number(process.env.CLOUD_PORT || process.env.PORT || 3000);
 const host = process.env.CLOUD_HOST || "0.0.0.0";
 
 try {
-  await seedSuperAdminIfMissing();
+  try {
+    await seedSuperAdminIfMissing();
+  } catch (seedErr) {
+    app.log.error({ seedErr }, "Seed Super Admin failed (check DB_USER/DB_NAME/schema)");
+  }
   await app.listen({ port, host });
   console.log(`BitLyt Cloud API listening on http://${host}:${port}`);
 } catch (err) {
