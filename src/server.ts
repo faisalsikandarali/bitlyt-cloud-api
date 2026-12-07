@@ -10,12 +10,13 @@ import { syncRoutes } from "./routes/syncRoutes.js";
 const app = Fastify({ logger: true });
 
 const corsOrigin = process.env.CORS_ORIGIN
-  ? process.env.CORS_ORIGIN.split(",").map((s) => s.trim())
+  ? process.env.CORS_ORIGIN.split(",").map((s) => s.trim().replace(/\/+$/, "")).filter(Boolean)
   : true;
 
 await app.register(cors, {
   origin: corsOrigin,
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
 });
 
 app.addHook("onSend", async (_request, reply, payload) => {
