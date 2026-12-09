@@ -25,11 +25,17 @@ await app.register(cors, {
   allowedHeaders: ["Content-Type", "Authorization"],
 });
 
-await app.register(fastifyStatic, {
-  root: path.join(__dirname, "../frontend/out"),
-  prefix: "/",
-  decorateReply: false,
-});
+const frontendPath = path.join(__dirname, "../frontend/out");
+try {
+  await app.register(fastifyStatic, {
+    root: frontendPath,
+    prefix: "/",
+    decorateReply: false,
+  });
+  console.log(`Frontend static files serving from: ${frontendPath}`);
+} catch (err) {
+  console.warn(`Failed to register static files from ${frontendPath}, continuing without frontend:`, err);
+}
 
 app.setNotFoundHandler(async (request, reply) => {
   if (request.url.startsWith("/api")) {
