@@ -6,9 +6,7 @@
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build:frontend": "cd frontend && npm install && npm run build",
-    "build:backend": "tsc -p tsconfig.json",
-    "build": "npm run build:frontend && npm run build:backend",
+    "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js"
   },
   "dependencies": {
