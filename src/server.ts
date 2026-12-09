@@ -1,11 +1,17 @@
 import "dotenv/config";
 import Fastify from "fastify";
 import cors from "@fastify/cors";
+import fastifyStatic from "@fastify/static";
+import path from "path";
+import { fileURLToPath } from "url";
 import { getPool, seedSuperAdminIfMissing } from "./db.js";
 import { authRoutes } from "./routes/authRoutes.js";
 import { adminRoutes } from "./routes/adminRoutes.js";
 import { licenseRoutes } from "./routes/licenseRoutes.js";
 import { syncRoutes } from "./routes/syncRoutes.js";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = Fastify({ logger: true });
 
@@ -17,6 +23,20 @@ await app.register(cors, {
   origin: corsOrigin,
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
+});
+
+await app.register(fastifyStatic, {
+  root: path.join(__dirname, "../frontend/out"),
+  prefix: "/",
+  decorateReply: false,
+});
+
+app.setNotFoundHandler(async (request, reply) => {
+  if (request.url.startsWith("/api")) {
+    reply.code(404).send({ error: "API endpoint not found" });
+  } else {
+    return reply.sendFile("index.html");
+  }
 });
 
 app.addHook("onSend", async (_request, reply, payload) => {
@@ -59,10 +79,11 @@ try {
   try {
     await seedSuperAdminIfMissing();
   } catch (seedErr) {
-    app.log.error({ seedErr }, "Seed Super Admin failed (check DB_USER/DB_NAME/schema)");
+    app.log.warn({ seedErr }, "Seed Super Admin failed (check DB_USER/DB_NAME/schema) - continuing without DB seeding");
   }
   await app.listen({ port, host });
   console.log(`BitLyt Cloud API listening on http://${host}:${port}`);
+  console.log(`Frontend served from: http://${host}:${port}/`);
 } catch (err) {
   app.log.error(err);
   process.exit(1);

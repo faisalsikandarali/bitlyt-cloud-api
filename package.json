@@ -6,12 +6,15 @@
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc -p tsconfig.json",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "tsc -p tsconfig.json",
+    "build": "npm run build:frontend && npm run build:backend",
     "postinstall": "npm run build",
     "start": "node dist/server.js"
   },
   "dependencies": {
     "@fastify/cors": "^10.0.2",
+    "@fastify/static": "^11.0.0",
     "@types/node": "^22.13.5",
     "dotenv": "^16.4.7",
     "fastify": "^5.2.1",
