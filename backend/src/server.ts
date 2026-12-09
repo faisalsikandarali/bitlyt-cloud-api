@@ -25,7 +25,7 @@ await app.register(cors, {
   allowedHeaders: ["Content-Type", "Authorization"],
 });
 
-const frontendPath = path.join(__dirname, "../frontend/out");
+const frontendPath = path.join(__dirname, "../../frontend/out");
 try {
   await app.register(fastifyStatic, {
     root: frontendPath,

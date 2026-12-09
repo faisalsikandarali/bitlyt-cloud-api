@@ -1,0 +1,25 @@
+{
+  "name": "bitlyt-print-cloud-backend",
+  "version": "1.0.0",
+  "description": "BitLyt Print Cloud SaaS API Backend (Hostinger + MySQL)",
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "postinstall": "npm run build",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@fastify/cors": "^10.0.2",
+    "@fastify/static": "^11.0.0",
+    "@types/node": "^22.13.5",
+    "dotenv": "^16.4.7",
+    "fastify": "^5.2.1",
+    "mysql2": "^3.12.0",
+    "typescript": "^5.7.3"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.3"
+  }
+}
