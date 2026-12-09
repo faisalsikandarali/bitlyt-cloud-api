@@ -1,111 +1,65 @@
-# BitLyt Print Cloud API
+# BitLyt Print 🖨️
+> **100% Offline QR-Based Smart Printing & Shop Management System**  
+> Developed by **BitLyt Technologies**
 
-SaaS platform for BitLyt Print - Backend API + Admin Dashboard
+BitLyt Print is an offline-first desktop application and local Wi-Fi customer upload portal for print shops, photocopy centers, and cybercafes. Customers scan a counter QR code using their smartphone camera, upload documents (PDF/Images), crop/rotate, select page ranges, and send directly to the shopkeeper's desktop print queue without requiring any app or internet connection.
 
-## Structure
+---
 
-```
-├── frontend/      # Next.js frontend (React Admin Dashboard)
-│   ├── app/       # Pages (login, dashboard, plans, payments, etc.)
-│   ├── public/    # Static assets
-│   └── out/       # Build output (static files)
-├── backend/       # Fastify backend (Node.js + MySQL)
-│   ├── src/       # TypeScript source
-│   ├── dist/      # Compiled JavaScript
-│   └── sql/       # Database schema
-└── package.json   # Root scripts
-```
+## 🌟 Key Features
 
-## Development
+- **📶 100% Offline Wi-Fi LAN Portal:** Customers connect to the local shop Wi-Fi and upload documents without WhatsApp, Bluetooth, or USB drives.
+- **⚡ Real-time WebSocket Feed (Zero Lag):** Incoming print jobs immediately appear on the shopkeeper's desktop dashboard with an audio chime.
+- **📄 Interactive PDF Slicer & Custom Page Selection:** Print specific pages (`1`, `1-10`, `2,4,6`) with automatic recalculation of billing and page counts.
+- **✂️ Document Cropping & Rotation:** Both the mobile portal and desktop control center support custom touch/mouse drag-and-drop crop (including standard CNIC Card ratio) and 90° rotations.
+- **📋 Direct Ctrl + V File Replacement:** Shopkeepers can edit a document in external software (Photoshop/Word) and paste (`Ctrl + V`) directly into the ticket to update it.
+- **⚙️ Dynamic Rate Card & Pricing Settings:** Configure per-page rates for A4, Legal, A3 (Black & White and Color), Duplex discounts, and auto-purge retention times.
+- **💰 Daily POS Register & Closing Slip:** Track cash in drawer, total jobs, total prints, and generate thermal closing receipts.
+- **🔒 Machine-Locked Licensing:** Offline hardware-bound license activation.
 
-### Frontend
+---
+
+## 🚀 Quick Start Guide
+
+### 1. Prerequisites
+- [Node.js](https://nodejs.org/) (v20 or v22 recommended)
+- Windows 10/11 (with local printers installed)
+
+### 2. Installation
 ```bash
-cd frontend
+# Clone the repository
+git clone https://github.com/faisalsikandarali/bitlyt_printer.git
+cd bitlyt_printer
+
+# Install dependencies
 npm install
+```
+
+### 3. Run in Development Mode
+```bash
 npm run dev
 ```
 
-### Backend
+### 4. Build for Production
 ```bash
-cd backend
-npm install
-npm run dev
-```
-
-## Build
-
-### Frontend
-```bash
-cd frontend
+# Compile TypeScript
 npm run build
+
+# Package Electron Desktop Application (.exe)
+npm run dist
 ```
 
-### Backend
-```bash
-cd backend
-npm run build
-```
+---
 
-### Both
-```bash
-npm run build
-```
+## 🛠️ Tech Stack
+- **Desktop Runtime:** Electron 34
+- **Backend Server:** Fastify v5 (Port 8787)
+- **Database:** SQLite (better-sqlite3 in WAL Mode)
+- **Document Processing:** PDF-Lib, Sharp, Node Canvas
+- **Real-time Engine:** WebSocket (ws)
+- **Styling:** Vanilla CSS (BitLyt Warm Minimalist Theme)
 
-## Hostinger Deployment
+---
 
-### Setup Steps
-
-1. **Database Setup**
-   - Create MySQL database in Hostinger hPanel
-   - Import `backend/sql/mysql_schema.sql` in phpMyAdmin
-
-2. **Backend Deployment**
-   - Hostinger Node.js App root: `backend/`
-   - Entry file: `dist/server.js`
-   - Set environment variables in Hostinger panel:
-     ```
-     CLOUD_PORT=3000
-     CLOUD_HOST=0.0.0.0
-     MYSQL_HOST=127.0.0.1
-     MYSQL_PORT=3306
-     MYSQL_USER=your_db_user
-     MYSQL_PASSWORD=your_db_password
-     MYSQL_DATABASE=your_db_name
-     JWT_SECRET=your_random_secret
-     CORS_ORIGIN=*
-     SUPER_ADMIN_EMAIL=admin@bitlyt.pk
-     SUPER_ADMIN_PASSWORD=your_password
-     CLOUD_API_URL=https://your-domain.com
-     ```
-
-3. **Frontend Build**
-   ```bash
-   cd frontend
-   npm install
-   npm run build
-   ```
-   The backend automatically serves frontend from `frontend/out/`
-
-4. **Verify Deployment**
-   - Health check: `https://your-domain.com/api/cloud/health`
-   - Frontend: `https://your-domain.com/`
-
-## Features
-
-- **Admin Dashboard**: Super admin panel for managing plans, payments, licenses
-- **Shop Owner Portal**: Owner dashboard for managing shop, employees, payments
-- **Licensing System**: License key management with expiration tracking
-- **Payment Integration**: EasyPaisa, JazzCash, Bank Transfer support
-- **Anti-Theft Detection**: Monitor unbilled direct OS prints
-- **Cloud Sync**: Real-time sync of print jobs and audit logs
-
-## API Endpoints
-
-- `/api/cloud/auth/login` - User authentication
-- `/api/cloud/auth/register` - Owner registration
-- `/api/cloud/admin/overview` - Admin dashboard stats
-- `/api/cloud/plans` - Pricing plans management
-- `/api/cloud/payments` - Payment verification
-- `/api/cloud/licenses` - License key management
-- `/api/cloud/sync/job` - Job sync from desktop app
-- `/api/cloud/sync/audit` - Anti-theft audit sync
+## 📜 License
+MIT License &copy; 2026 BitLyt Technologies.

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  "appId": "com.bitlyt.printmaster",
+  "productName": "BitLyt Print Master",
+  "copyright": "Copyright © 2026 BitLyt Technologies",
+  "directories": {
+    "output": "release",
+    "buildResources": "build"
+  },
+  "publish": [
+    {
+      "provider": "github",
+      "owner": "YOUR_GITHUB_USERNAME",
+      "repo": "bitlyt_printer"
+    }
+  ],
+  "npmRebuild": false,
+  "nodeGypRebuild": false,
+  "asarUnpack": [
+    "**/node_modules/sql.js/**",
+    "**/node_modules/sharp/**",
+    "**/node_modules/@img/**"
+  ],
+  "files": [
+    "dist/**/*",
+    "public/**/*",
+    "electron/ui/**/*",
+    "build/icon.ico",
+    "server/database/schema.sql",
+    "server/templates/**/*",
+    "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": "storage",
+      "to": "storage",
+      "filter": ["key_pool.json", "license.json", "keys_master_list.csv"]
+    }
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "build/icon.ico",
+    "artifactName": "${productName}-Setup-${version}.${ext}",
+    "requestedExecutionLevel": "asInvoker"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "installerIcon": "build/icon.ico",
+    "uninstallerIcon": "build/icon.ico",
+    "installerHeaderIcon": "build/icon.ico",
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "BitLyt Print Master",
+    "uninstallDisplayName": "BitLyt Print Master Server (Offline Printing)",
+    "runAfterFinish": true
+  }
+}
